@@ -21,52 +21,77 @@
  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
  .top a.home{color:#fff;font-weight:800;font-size:15px}
  .top a.home span{color:var(--gold)}
- .top a.back{color:#e6efe9;font-size:14px;font-weight:600;border:1px solid #ffffff3a;border-radius:999px;padding:7px 15px}
+ .top a.back{color:#e6efe9;font-size:14px;font-weight:600;border:1px solid #ffffff3a;border-radius:999px;padding:7px 15px;transition:.15s}
  .top a.back:hover{background:#ffffff14}
+ /* 눈 내림 애니메이션 */
+ .snowfield{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+ .flake{position:absolute;top:-6%;color:#fff;opacity:0;will-change:transform;animation:fall linear infinite}
+ @keyframes fall{0%{opacity:0;transform:translateY(-10vh) translateX(0) rotate(0)}
+   10%{opacity:.9}90%{opacity:.8}100%{opacity:0;transform:translateY(105vh) translateX(var(--drift,20px)) rotate(360deg)}}
+ /* 스크롤 등장 */
+ body.reveal-on .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+ body.reveal-on .reveal.in{opacity:1;transform:none}
+ @media(prefers-reduced-motion:reduce){.flake{display:none}body.reveal-on .reveal{opacity:1;transform:none;transition:none}}
  /* hero */
- .ghero{background:radial-gradient(circle at 50% 0%,#176a4e,#0b3d2e 60%,#071d15);color:#fff;text-align:center;padding:46px 0 42px}
- .ghero .tree{font-size:52px;line-height:1}
- .ghero h1{font-size:34px;font-weight:900;letter-spacing:-1px;margin:8px 0 4px}
- @media(max-width:600px){.ghero h1{font-size:26px}}
+ .ghero{position:relative;background:radial-gradient(circle at 50% 0%,#176a4e,#0b3d2e 58%,#061a13);color:#fff;text-align:center;padding:56px 0 54px;overflow:hidden}
+ .ghero .wrap{position:relative;z-index:1}
+ .ghero .lens{width:96px;height:96px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;
+   background:radial-gradient(circle at 50% 35%,#1d7a5a,#0b3d2e);border:2px solid #d4af37aa;box-shadow:0 0 0 8px #ffffff10,0 14px 34px rgba(0,0,0,.35)}
+ .ghero .lens span{font-size:46px;line-height:1}
+ .ghero h1{font-size:38px;font-weight:900;letter-spacing:-1.2px;margin:16px 0 4px;line-height:1.12}
+ @media(max-width:600px){.ghero h1{font-size:28px}}
  .ghero .dash{color:var(--gold);font-weight:700;font-size:15px}
- .ghero .slogan{color:#ffe6b0;font-style:italic;font-size:15px;margin-top:10px}
- .ghero .prize{display:inline-block;margin-top:18px;background:#0b3d2e;border:2px solid var(--gold);border-radius:14px;padding:12px 26px}
- .ghero .prize b{font-size:22px;color:#fff;display:block}
+ .ghero .slogan{color:#ffe6b0;font-style:italic;font-size:15.5px;margin-top:12px}
+ .ghero .prize{display:inline-block;margin-top:22px;background:#0b3d2e;border:2px solid var(--gold);border-radius:16px;padding:14px 30px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+ .ghero .prize b{font-size:23px;color:#fff;display:block;letter-spacing:-.5px}
  .ghero .prize small{color:#ffe6b0;font-size:13px}
- .ghero .host{color:#bcd2c8;font-size:12.5px;margin-top:14px;line-height:1.7}
+ .ghero .host{color:#bcd2c8;font-size:12.5px;margin-top:18px;line-height:1.7}
+ .ghero .scrollcue{margin-top:24px;color:#ffffffcc;font-size:22px;animation:bob 1.8s ease-in-out infinite}
+ @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
  /* content */
- main{padding:30px 0 40px}
- .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:16px 0;box-shadow:0 6px 20px rgba(0,0,0,.04)}
- h2{color:var(--green);font-size:20px;font-weight:800;border-bottom:2px solid var(--green);padding-bottom:8px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
- h2 .no{background:var(--green);color:#fff;width:26px;height:26px;border-radius:7px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
- h3{color:var(--green2);font-size:15.5px;margin:14px 0 4px}
- p{margin:7px 0}
- ul{margin:6px 0 6px 20px}li{margin:5px 0}
+ main{padding:34px 0 44px}
+ .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px 26px;margin:18px 0;
+   box-shadow:0 8px 26px rgba(11,61,46,.06);transition:transform .2s ease,box-shadow .2s ease}
+ .card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(11,61,46,.12)}
+ h2{color:var(--green);font-size:20px;font-weight:800;border-bottom:2px solid #d9e6e0;padding-bottom:12px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+ h2 .no{background:linear-gradient(135deg,#e8c65a,#c89b20);color:#3a2a00;width:30px;height:30px;border-radius:9px;font-size:15px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 4px 12px rgba(184,134,46,.35)}
+ h3{color:var(--green2);font-size:15.5px;margin:16px 0 4px;font-weight:800}
+ p{margin:8px 0}
+ ul{margin:8px 0 8px 20px}li{margin:6px 0}
  b{color:#1a2a22}
- table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
- td,th{border:1px solid #cdd4dc;padding:9px 11px;vertical-align:top}
- th{background:#eaf1ee;color:var(--green);font-weight:700;text-align:center}
- td.lbl{background:#eaf1ee;font-weight:700;text-align:center;white-space:nowrap;color:var(--green2);width:96px}
- .box{background:#f3f7fb;border-left:4px solid var(--goldd);padding:11px 15px;margin:12px 0;border-radius:0 8px 8px 0;font-size:14.5px;color:#334}
- .warn{background:#fdecea;border-left:4px solid var(--red);padding:11px 15px;border-radius:0 8px 8px 0;color:#8a241b;font-weight:600;font-size:14px;margin:12px 0}
+ table{border-collapse:separate;border-spacing:0;width:100%;margin:12px 0;font-size:14.5px;border:1px solid #d3dcd8;border-radius:12px;overflow:hidden}
+ td,th{border-bottom:1px solid #dfe6e2;border-right:1px solid #dfe6e2;padding:11px 13px;vertical-align:top}
+ tr:last-child td{border-bottom:0}
+ td:last-child,th:last-child{border-right:0}
+ th{background:#eaf1ee;color:var(--green);font-weight:800;text-align:center}
+ td.lbl{background:#f1f6f3;font-weight:800;text-align:center;white-space:nowrap;color:var(--green2);width:100px}
+ .box{background:#f3f7fb;border-left:4px solid var(--goldd);padding:12px 16px;margin:14px 0;border-radius:0 10px 10px 0;font-size:14.5px;color:#334}
+ .warn{background:#fdecea;border-left:4px solid var(--red);padding:12px 16px;border-radius:0 10px 10px 0;color:#8a241b;font-weight:600;font-size:14px;margin:14px 0}
  .small{color:var(--muted);font-size:13px}
- .faq p{margin:10px 0}
+ .faq p{margin:12px 0}
  .faq b{color:var(--green)}
+ /* 부문 2분할 */
+ .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+ @media(max-width:600px){.cgrid{grid-template-columns:1fr}}
+ .cgrid .sub{background:#f5faf7;border:1px solid #dcebe4;border-radius:14px;padding:16px 18px}
+ .cgrid .sub h3{margin-top:0}
+ /* 시상 메달 뱃지 */
+ .medal{font-size:16px}
  /* CTA */
- .cta{background:var(--green);border-radius:18px;padding:26px 22px;text-align:center;color:#fff;margin:22px 0 6px}
- .cta h3{color:#ffe6b0;font-size:18px;margin-bottom:6px}
- .cta p{color:#fff;font-size:15px;line-height:1.75;margin-bottom:16px}
+ .cta{position:relative;background:linear-gradient(135deg,#145a43,#0b3d2e);border-radius:22px;padding:30px 24px;text-align:center;color:#fff;margin:26px 0 6px;overflow:hidden;box-shadow:0 14px 40px rgba(11,61,46,.2)}
+ .cta h3{color:#ffe6b0;font-size:19px;margin-bottom:8px;font-weight:900}
+ .cta p{color:#eafff5;font-size:15px;line-height:1.75;margin-bottom:18px}
  .cta p b{color:#fff}
  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
- .btn{display:inline-block;font-weight:800;border-radius:999px;padding:13px 24px;font-size:15px;transition:.15s;border:0;cursor:pointer}
- .btn.gold{background:linear-gradient(135deg,#e8c65a,#c89b20);color:#3a2a00}
+ .btn{display:inline-block;font-weight:800;border-radius:999px;padding:14px 26px;font-size:15px;transition:.15s;border:0;cursor:pointer}
+ .btn.gold{background:linear-gradient(135deg,#e8c65a,#c89b20);color:#3a2a00;box-shadow:0 8px 24px rgba(0,0,0,.25)}
  .btn.out{background:transparent;border:2px solid #ffffff66;color:#fff}
  .btn:hover{transform:translateY(-2px)}
- footer{background:var(--green);color:#cfe0d8;text-align:center;padding:30px 0;font-size:13px;line-height:1.8}
- footer .gold{color:var(--gold);font-weight:700}
+ footer{background:var(--green);color:#cfe0d8;text-align:center;padding:34px 0;font-size:13px;line-height:1.85}
+ footer .gold{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:8px}
 </style>
 </head>
-<body>
+<body class="reveal-on">
 
 <div class="top"><div class="wrap">
   <a class="home" href="../">🎄 용인 <span>성탄축제</span></a>
@@ -76,100 +101,110 @@
 <div id="editable-root">
 
 <header class="ghero">
-  <div class="tree">📷</div>
-  <h1 data-ek="e0" class="">성탄 사진 콘테스트</h1>
-  <div class="dash" data-ek="e1">용인 성탄축제 사진 공모전 참가 안내서</div>
-  <div class="slogan" data-ek="e2">“당신의 렌즈로 담은 우리 동네 성탄”</div>
-  <div class="prize"><b data-ek="e3" class="">1·2·3등 시상 총 30만원</b><small data-ek="e4" class="">1등 15 · 2등 10 · 3등 5만원 · 장려 10명 치킨·피자 상품권</small></div>
-  <div class="host" data-ek="e5">주최 용인특례시기독교총연합회 · 주관 아가페문화원<br>2026 「이웃과 함께하는 성탄축제」 연계 사업</div>
+  <div class="snowfield" id="snowfield" data-noedit=""></div>
+  <div class="wrap">
+    <div class="lens" data-noedit=""><span>📷</span></div>
+    <h1 data-ek="e0">성탄 사진 콘테스트</h1>
+    <div class="dash" data-ek="e1">용인 성탄축제 사진 공모전 참가 안내서</div>
+    <div class="slogan" data-ek="e2">“당신의 렌즈로 담은 우리 동네 성탄”</div>
+    <div class="prize"><b data-ek="e3">1·2·3등 시상 총 30만원</b><small data-ek="e4">1등 15 · 2등 10 · 3등 5만원 · 장려 10명 치킨·피자 상품권</small></div>
+    <div class="host" data-ek="e5">주최 용인특례시기독교총연합회 · 주관 아가페문화원<br>2026 「이웃과 함께하는 성탄축제」 연계 사업</div>
+    <div class="scrollcue" data-noedit="">⌄</div>
+  </div>
 </header>
 
 <main><div class="wrap">
 
-  <div class="card">
-    <h2 data-ek="e6" class=""><span class="no">1</span>콘테스트 소개</h2>
-    <p data-ek="e7" class="">「성탄 사진 콘테스트」는 <b>용인 성탄축제의 빛나는 순간</b>을 시민의 눈으로 담아내는 사진 공모전입니다. 세리공원 트리광장부터 용인중앙시장 성탄축제거리까지, 거리를 밝힌 성탄의 빛과 그 안에서 피어난 따뜻한 이야기를 사진으로 함께 나눕니다.</p>
+  <div class="card reveal">
+    <h2 data-ek="e6"><span class="no">1</span>🎄 콘테스트 소개</h2>
+    <p data-ek="e7">「성탄 사진 콘테스트」는 <b>용인 성탄축제의 빛나는 순간</b>을 시민의 눈으로 담아내는 사진 공모전입니다. 세리공원 트리광장부터 용인중앙시장 성탄축제거리까지, 거리를 밝힌 성탄의 빛과 그 안에서 피어난 따뜻한 이야기를 사진으로 함께 나눕니다.</p>
     <div class="box" data-ek="e8">촬영한 사진은 성탄축제 홍보·전시에 활용되어, 우리 동네 성탄의 아름다움을 더 많은 이웃에게 전합니다.</div>
   </div>
 
-  <div class="card">
-    <h2 data-ek="e9" class=""><span class="no">2</span>공모 부문</h2>
-    <h3 data-ek="e10" class="">① 성탄 풍경 부문</h3>
-    <p data-ek="e11" class="">세리공원 트리광장·성탄축제거리·조형물·포토존·점등 등 성탄축제의 아름다운 풍경을 담은 사진.</p>
-    <h3 data-ek="e12" class="">② 함께하는 성탄 부문</h3>
-    <p data-ek="e13" class="">가족·친구·이웃과 함께한 따뜻한 성탄의 순간, 축제를 즐기는 사람들의 표정과 이야기를 담은 사진.</p>
+  <div class="card reveal">
+    <h2 data-ek="e9"><span class="no">2</span>🖼️ 공모 부문</h2>
+    <div class="cgrid">
+      <div class="sub">
+        <h3 data-ek="e10">① 성탄 풍경 부문</h3>
+        <p data-ek="e11">세리공원 트리광장·성탄축제거리·조형물·포토존·점등 등 성탄축제의 아름다운 풍경을 담은 사진.</p>
+      </div>
+      <div class="sub">
+        <h3 data-ek="e12">② 함께하는 성탄 부문</h3>
+        <p data-ek="e13">가족·친구·이웃과 함께한 따뜻한 성탄의 순간, 축제를 즐기는 사람들의 표정과 이야기를 담은 사진.</p>
+      </div>
+    </div>
     <p class="small" data-ek="e14">※ 한 작품을 두 부문에 중복 출품할 수는 없습니다. 부문은 출품 시 선택합니다.</p>
   </div>
 
-  <div class="card">
-    <h2 data-ek="e15" class=""><span class="no">3</span>참가 자격 및 방법</h2>
+  <div class="card reveal">
+    <h2 data-ek="e15"><span class="no">3</span>📝 참가 자격 및 방법</h2>
     <table>
-      <tbody><tr><td class="lbl" data-ek="e16">참가 대상</td><td data-ek="e17" class="">사진에 관심 있는 누구나 (개인, 연령·거주지 무관)</td></tr>
-      <tr><td class="lbl" data-ek="e18">참가비</td><td data-ek="e19" class="">무료</td></tr>
-      <tr><td class="lbl" data-ek="e20">출품 수</td><td data-ek="e21" class="">1인 최대 3장 (부문 합산 · 변경 시 공지)</td></tr>
-      <tr><td class="lbl" data-ek="e22">신청 방법</td><td data-ek="e23" class="">용기총 공식 <b>네이버 카페 이벤트 게시판</b>에 사진과 참가 정보를 올려 접수</td></tr>
+      <tbody><tr><td class="lbl" data-ek="e16">참가 대상</td><td data-ek="e17">사진에 관심 있는 누구나 (개인, 연령·거주지 무관)</td></tr>
+      <tr><td class="lbl" data-ek="e18">참가비</td><td data-ek="e19">무료</td></tr>
+      <tr><td class="lbl" data-ek="e20">출품 수</td><td data-ek="e21">1인 최대 3장 (부문 합산 · 변경 시 공지)</td></tr>
+      <tr><td class="lbl" data-ek="e22">신청 방법</td><td data-ek="e23">용기총 공식 <b>네이버 카페 이벤트 게시판</b>에 사진과 참가 정보를 올려 접수</td></tr>
     </tbody></table>
   </div>
 
-  <div class="card">
-    <h2 data-ek="e24" class=""><span class="no">4</span>제출물</h2>
+  <div class="card reveal">
+    <h2 data-ek="e24"><span class="no">4</span>📤 제출물</h2>
     <ul>
-      <li data-ek="e25" class=""><b>사진 원본</b> (필수) — JPG 또는 PNG, 본인이 직접 촬영한 고화질 사진</li>
-      <li data-ek="e26" class=""><b>사진 제목 · 촬영 장소</b> (필수) — 한 줄 설명 권장</li>
-      <li data-ek="e27" class=""><b>참가 정보</b> (필수) — 이름 · 연락처</li>
+      <li data-ek="e25"><b>사진 원본</b> (필수) — JPG 또는 PNG, 본인이 직접 촬영한 고화질 사진</li>
+      <li data-ek="e26"><b>사진 제목 · 촬영 장소</b> (필수) — 한 줄 설명 권장</li>
+      <li data-ek="e27"><b>참가 정보</b> (필수) — 이름 · 연락처</li>
     </ul>
     <div class="warn" data-ek="e28">※ 반드시 본인이 촬영한 사진이어야 합니다. 타인의 사진 도용, 과도한 합성·AI 생성 이미지는 실격되며, 사후 적발 시 수상이 취소됩니다.</div>
   </div>
 
-  <div class="card">
-    <h2 data-ek="e29" class=""><span class="no">5</span>시상</h2>
+  <div class="card reveal">
+    <h2 data-ek="e29"><span class="no">5</span>🏆 시상</h2>
     <table>
-      <tbody><tr><th data-ek="e30" class="">상</th><th data-ek="e31" class="">인원</th><th data-ek="e32" class="">시상</th></tr>
-      <tr><td style="text-align:center" data-ek="e33" class="">1등</td><td style="text-align:center" data-ek="e34" class="">1명</td><td style="text-align:center" data-ek="e35" class="">15만원</td></tr>
-      <tr><td style="text-align:center" data-ek="e36" class="">2등</td><td style="text-align:center" data-ek="e37" class="">1명</td><td style="text-align:center" data-ek="e38" class="">10만원</td></tr>
-      <tr><td style="text-align:center" data-ek="e39" class="">3등</td><td style="text-align:center" data-ek="e40" class="">1명</td><td style="text-align:center" data-ek="e41" class="">5만원</td></tr>
-      <tr><td style="text-align:center" data-ek="e42" class="">장려</td><td style="text-align:center" data-ek="e43" class="">10명</td><td style="text-align:center" data-ek="e44" class="">치킨 또는 피자 상품권</td></tr>
+      <tbody><tr><th data-ek="e30">상</th><th data-ek="e31">인원</th><th data-ek="e32">시상</th></tr>
+      <tr><td style="text-align:center" data-ek="e33"><span class="medal">🥇</span> 1등</td><td style="text-align:center" data-ek="e34">1명</td><td style="text-align:center" data-ek="e35">15만원</td></tr>
+      <tr><td style="text-align:center" data-ek="e36"><span class="medal">🥈</span> 2등</td><td style="text-align:center" data-ek="e37">1명</td><td style="text-align:center" data-ek="e38">10만원</td></tr>
+      <tr><td style="text-align:center" data-ek="e39"><span class="medal">🥉</span> 3등</td><td style="text-align:center" data-ek="e40">1명</td><td style="text-align:center" data-ek="e41">5만원</td></tr>
+      <tr><td style="text-align:center" data-ek="e42"><span class="medal">🎁</span> 장려</td><td style="text-align:center" data-ek="e43">10명</td><td style="text-align:center" data-ek="e44">치킨 또는 피자 상품권</td></tr>
     </tbody></table>
-    <p data-ek="e45" class="">이 외에도 <b>인기상(시민 투표)</b>이 반영되며, 입상작은 성탄축제 전시·홍보물에 활용됩니다(촬영자 크레딧 표기). 시상은 12월 성탄축제 기간 중 진행됩니다.</p>
+    <p data-ek="e45">이 외에도 <b>인기상(시민 투표)</b>이 반영되며, 입상작은 성탄축제 전시·홍보물에 활용됩니다(촬영자 크레딧 표기). 시상은 12월 성탄축제 기간 중 진행됩니다.</p>
   </div>
 
-  <div class="card">
-    <h2 data-ek="e46" class=""><span class="no">6</span>심사</h2>
-    <p data-ek="e47" class="">성탄축제의 정서를 얼마나 잘 담았는지를 중심으로, 시민 평가단과 주최 측이 함께 심사합니다. 접수작은 중간 공개 후 <b>시민 온라인 투표</b>를 거치며, 투표 결과는 인기상 및 심사에 일부 반영됩니다.</p>
+  <div class="card reveal">
+    <h2 data-ek="e46"><span class="no">6</span>🔍 심사</h2>
+    <p data-ek="e47">성탄축제의 정서를 얼마나 잘 담았는지를 중심으로, 시민 평가단과 주최 측이 함께 심사합니다. 접수작은 중간 공개 후 <b>시민 온라인 투표</b>를 거치며, 투표 결과는 인기상 및 심사에 일부 반영됩니다.</p>
     <table>
-      <tbody><tr><th data-ek="e48" class="">부문</th><th data-ek="e49" class="">주요 평가 기준</th></tr>
-      <tr><td style="text-align:center" data-ek="e50" class="">① 성탄 풍경</td><td data-ek="e51" class="">성탄 정서·분위기 / 구도·완성도 / 장소의 매력 / 홍보 활용성</td></tr>
-      <tr><td style="text-align:center" data-ek="e52" class="">② 함께하는 성탄</td><td data-ek="e53" class="">이야기·감동 / 표정·순간 포착 / 따뜻함 / 공감도</td></tr>
+      <tbody><tr><th data-ek="e48">부문</th><th data-ek="e49">주요 평가 기준</th></tr>
+      <tr><td style="text-align:center" data-ek="e50">① 성탄 풍경</td><td data-ek="e51">성탄 정서·분위기 / 구도·완성도 / 장소의 매력 / 홍보 활용성</td></tr>
+      <tr><td style="text-align:center" data-ek="e52">② 함께하는 성탄</td><td data-ek="e53">이야기·감동 / 표정·순간 포착 / 따뜻함 / 공감도</td></tr>
     </tbody></table>
   </div>
 
-  <div class="card">
-    <h2 data-ek="e54" class=""><span class="no">7</span>일정</h2>
+  <div class="card reveal">
+    <h2 data-ek="e54"><span class="no">7</span>📅 일정</h2>
     <table>
-      <tbody><tr><td class="lbl" data-ek="e55">촬영 기간</td><td data-ek="e56" class="">2026. 11. 28(토) ~ 12. 27(일) · 성탄축제 기간</td></tr>
-      <tr><td class="lbl" data-ek="e57">신청 기간</td><td data-ek="e58" class="">2026. 11. 28(토) ~ 12. 25(금) 21시까지 · 온라인(네이버 카페)</td></tr>
-      <tr><td class="lbl" data-ek="e59">시상</td><td data-ek="e60" class="">2026. 12. 27(일) 오후 3시 30분 · 용인중앙시장 공연장</td></tr>
+      <tbody><tr><td class="lbl" data-ek="e55">촬영 기간</td><td data-ek="e56">2026. 11. 28(토) ~ 12. 27(일) · 성탄축제 기간</td></tr>
+      <tr><td class="lbl" data-ek="e57">신청 기간</td><td data-ek="e58">2026. 11. 28(토) ~ 12. 25(금) 21시까지 · 온라인(네이버 카페)</td></tr>
+      <tr><td class="lbl" data-ek="e59">시상</td><td data-ek="e60">2026. 12. 27(일) 오후 3시 30분 · 용인중앙시장 공연장</td></tr>
     </tbody></table>
     <p class="small" data-ek="e61">※ 일정은 주최 측 사정에 따라 조정될 수 있으며, 변경 시 공지합니다.</p>
   </div>
 
-  <div class="card">
-    <h2 data-ek="e62" class=""><span class="no">8</span>저작권 · 유의사항 <span style="font-size:13px;color:var(--red)">(중요)</span></h2>
-    <p data-ek="e63" class="">출품되는 모든 사진은 출품하는 동시에 그 저작권을 <b>용인시기독교총연합회</b>에서 복음을 위해 활용하는 것에 동의한 것으로 간주합니다. <b>모든 사람들이 함께 행복한 성탄을 누릴 수 있도록 잘 사용하겠습니다.</b></p>
+  <div class="card reveal">
+    <h2 data-ek="e62"><span class="no">8</span>📜 저작권 · 유의사항 <span style="font-size:13px;color:var(--red)">(중요)</span></h2>
+    <p data-ek="e63">출품되는 모든 사진은 출품하는 동시에 그 저작권을 <b>용인시기독교총연합회</b>에서 복음을 위해 활용하는 것에 동의한 것으로 간주합니다. <b>모든 사람들이 함께 행복한 성탄을 누릴 수 있도록 잘 사용하겠습니다.</b></p>
     <div class="box" data-ek="e64">안전사고 예방을 위해 통제구역·위험한 장소에서의 촬영은 삼가 주세요.</div>
   </div>
 
-  <div class="card faq">
-    <h2 data-ek="e65" class=""><span class="no">9</span>자주 묻는 질문 (FAQ)</h2>
-    <p data-ek="e66" class=""><b>Q. 휴대폰으로 찍어도 되나요?</b><br>네. 기기 제한이 없습니다. 스마트폰·디지털카메라 모두 가능합니다.</p>
-    <p data-ek="e67" class=""><b>Q. 보정한 사진도 되나요?</b><br>밝기·색감 등 기본 보정은 괜찮습니다. 다만 다른 이미지와의 합성이나 AI 생성 이미지는 안 됩니다(본인이 실제로 촬영한 사진).</p>
-    <p data-ek="e68" class=""><b>Q. 꼭 용인 성탄축제에서 찍은 사진이어야 하나요?</b><br>네. 축제 기간 중 성탄축제 현장(세리공원~용인중앙시장 일대)에서 촬영한 사진을 원칙으로 합니다.</p>
-    <p data-ek="e69" class=""><b>Q. 몇 장까지 낼 수 있나요?</b><br>1인 최대 3장까지 제출할 수 있습니다(변경 시 공지).</p>
+  <div class="card faq reveal">
+    <h2 data-ek="e65"><span class="no">9</span>❓ 자주 묻는 질문 (FAQ)</h2>
+    <p data-ek="e66"><b>Q. 휴대폰으로 찍어도 되나요?</b><br>네. 기기 제한이 없습니다. 스마트폰·디지털카메라 모두 가능합니다.</p>
+    <p data-ek="e67"><b>Q. 보정한 사진도 되나요?</b><br>밝기·색감 등 기본 보정은 괜찮습니다. 다만 다른 이미지와의 합성이나 AI 생성 이미지는 안 됩니다(본인이 실제로 촬영한 사진).</p>
+    <p data-ek="e68"><b>Q. 꼭 용인 성탄축제에서 찍은 사진이어야 하나요?</b><br>네. 축제 기간 중 성탄축제 현장(세리공원~용인중앙시장 일대)에서 촬영한 사진을 원칙으로 합니다.</p>
+    <p data-ek="e69"><b>Q. 몇 장까지 낼 수 있나요?</b><br>1인 최대 3장까지 제출할 수 있습니다(변경 시 공지).</p>
   </div>
 
-  <div class="cta">
-    <h3 data-ek="e70" class="">지금 사진을 접수하세요</h3>
-    <p data-ek="e71" class="">용기총 공식 <b>네이버 카페 이벤트 게시판</b>에 <b>이름 · 연락처 · 사진 제목 · 촬영 장소 · 사진 원본</b>을 올려 주세요.</p>
+  <div class="cta reveal">
+    <h3 data-ek="e70">지금 사진을 접수하세요</h3>
+    <p data-ek="e71">용기총 공식 <b>네이버 카페 이벤트 게시판</b>에 <b>이름 · 연락처 · 사진 제목 · 촬영 장소 · 사진 원본</b>을 올려 주세요.</p>
     <div class="btns">
       <a class="btn gold" href="https://cafe.naver.com/yonggichong" target="_blank" rel="noopener" data-ek="e72">📷 네이버 카페에서 사진 접수 →</a>
     </div>
@@ -177,13 +212,45 @@
 
 </div></main>
 
-<footer>
+<footer class="reveal">
   <div class="gold" data-ek="e73">“당신의 렌즈로 담은 우리 동네 성탄”</div>
   주최 용인특례시기독교총연합회 · 주관 아가페문화원 · 용기총 사무국<br>
   문의 — 아가페문화원 / 용기총 사무국
 </footer>
 
 </div><!-- /editable-root -->
+
+<!-- ===================== 인터랙션: 눈 내림 · 스크롤 등장 ===================== -->
+<script>
+(function(){
+  // ❄ 눈 내림
+  var sf=document.getElementById('snowfield');
+  if(sf && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    sf.innerHTML=''; var N=24, ch=['❄','❅','✦','•'];
+    for(var i=0;i<N;i++){
+      var f=document.createElement('span'); f.className='flake'; f.textContent=ch[i%ch.length];
+      var dur=(Math.random()*7+6);
+      f.style.left=(Math.random()*100)+'%';
+      f.style.fontSize=(Math.random()*13+8)+'px';
+      f.style.animationDuration=dur+'s';
+      f.style.animationDelay=(-Math.random()*dur)+'s';
+      f.style.setProperty('--drift',(Math.random()*70-35).toFixed(0)+'px');
+      f.style.color='rgba(255,255,255,'+(Math.random()*.5+.4).toFixed(2)+')';
+      sf.appendChild(f);
+    }
+  }
+  // ✨ 스크롤 등장 (JS 없으면 전부 보임)
+  if('IntersectionObserver' in window){
+    var els=Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    var io=new IntersectionObserver(function(ents){
+      ents.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    },{threshold:.1});
+    els.forEach(function(el){io.observe(el);});
+  } else {
+    document.body.classList.remove('reveal-on');
+  }
+})();
+</script>
 
 <!-- ===================== 문구 편집 모드 (암호 보호) ===================== -->
 <style>
@@ -227,12 +294,6 @@
   <button id="ed-exit">✕ 종료</button>
 </div>
 <div id="ed-toast"></div>
-
-
-
-
-
-
 
 <script>
 (function(){
@@ -322,5 +383,6 @@
   document.getElementById('ed-exit').addEventListener('click', exit);
 })();
 </script>
+
 </body>
 </html>
